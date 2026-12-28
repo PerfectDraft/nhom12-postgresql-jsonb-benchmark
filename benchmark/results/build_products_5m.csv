@@ -1,0 +1,7 @@
+config,index,build_s,size_bytes,build_min_s,build_max_s,build_reps
+C1_gin_ops,products_5m_gin_ops,159.601,668024832,157.61,168.252,3
+C2_gin_path,products_5m_gin_path,84.882,325779456,83.674,88.719,3
+C3_btree_expr,products_5m_brand,23.373,35700736,22.781,27.955,3
+C3_btree_expr,products_5m_category,22.238,34717696,21.457,23.561,3
+C3_btree_expr,products_5m_color,13.564,34676736,13.286,13.827,3
+C3_btree_expr,products_5m_price,9.62,112459776,9.395,9.96,3

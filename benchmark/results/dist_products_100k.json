@@ -1,0 +1,37 @@
+{
+  "table": "products_100k",
+  "seed": 0.42,
+  "requested_rows": 100000,
+  "actual_rows": 100000,
+  "insert_s": 3.848,
+  "vacuum_analyze_s": 0.595,
+  "table_size_bytes": 35069952,
+  "table_size_pretty": "33 MB",
+  "distribution_pct": {
+    "brand_pct": 0.103,
+    "cat_pct": 1.009,
+    "color_pct": 10.035,
+    "stock_pct": 49.731,
+    "tag_pct": 3.041,
+    "discount_pct": 10.186,
+    "warranty_pct": 0.085
+  },
+  "sample_data": {
+    "name": "San pham 1",
+    "tags": [
+      "tag_49",
+      "tag_38",
+      "tag_57"
+    ],
+    "brand": "brand_742",
+    "color": "color_9",
+    "price": 942.57,
+    "specs": {
+      "ram_gb": 32,
+      "weight_kg": 2.21
+    },
+    "rating": 1.9,
+    "category": "cat_36",
+    "in_stock": true
+  }
+}

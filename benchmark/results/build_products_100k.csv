@@ -1,0 +1,7 @@
+config,index,build_s,size_bytes,build_min_s,build_max_s,build_reps
+C1_gin_ops,products_100k_gin_ops,2.634,18341888,2.554,2.84,3
+C2_gin_path,products_100k_gin_path,1.189,14172160,1.005,1.308,3
+C3_btree_expr,products_100k_brand,0.32,737280,0.31,0.342,3
+C3_btree_expr,products_100k_category,0.196,737280,0.188,0.201,3
+C3_btree_expr,products_100k_color,0.142,712704,0.138,0.151,3
+C3_btree_expr,products_100k_price,0.093,2260992,0.091,0.093,3

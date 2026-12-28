@@ -1,0 +1,10 @@
+table,config,size_mb,build_s
+products_100k,C1_gin_ops,17.49,2.63
+products_100k,C2_gin_path,13.52,1.19
+products_100k,C3_btree_expr,4.24,0.75
+products_1m,C1_gin_ops,170.45,26.15
+products_1m,C2_gin_path,121.9,12.45
+products_1m,C3_btree_expr,41.81,8.65
+products_5m,C1_gin_ops,637.08,159.6
+products_5m,C2_gin_path,310.69,84.88
+products_5m,C3_btree_expr,207.48,68.8

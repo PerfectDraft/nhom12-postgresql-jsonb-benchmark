@@ -1,0 +1,117 @@
+{
+  "C0_none": [
+    {
+      "rep": 1,
+      "insert_10k_ms": 170.853,
+      "update_price_ms": 103.189,
+      "update_rating_ms": 101.801,
+      "vacuum_ms": 37.194
+    },
+    {
+      "rep": 2,
+      "insert_10k_ms": 152.14,
+      "update_price_ms": 79.027,
+      "update_rating_ms": 96.752,
+      "vacuum_ms": 29.088
+    },
+    {
+      "rep": 3,
+      "insert_10k_ms": 147.818,
+      "update_price_ms": 80.93,
+      "update_rating_ms": 100.974,
+      "vacuum_ms": 27.691
+    }
+  ],
+  "C1_gin_ops_fastupdate_on": [
+    {
+      "rep": 1,
+      "insert_10k_ms": 468.742,
+      "update_price_ms": 277.952,
+      "update_rating_ms": 391.962,
+      "vacuum_ms": 1086.951
+    },
+    {
+      "rep": 2,
+      "insert_10k_ms": 341.324,
+      "update_price_ms": 278.812,
+      "update_rating_ms": 333.221,
+      "vacuum_ms": 1062.395
+    },
+    {
+      "rep": 3,
+      "insert_10k_ms": 339.775,
+      "update_price_ms": 310.443,
+      "update_rating_ms": 333.165,
+      "vacuum_ms": 911.599
+    }
+  ],
+  "C1_gin_ops_fastupdate_off": [
+    {
+      "rep": 1,
+      "insert_10k_ms": 1267.524,
+      "update_price_ms": 987.65,
+      "update_rating_ms": 1064.091,
+      "vacuum_ms": 534.812
+    },
+    {
+      "rep": 2,
+      "insert_10k_ms": 990.186,
+      "update_price_ms": 947.572,
+      "update_rating_ms": 967.796,
+      "vacuum_ms": 647.116
+    },
+    {
+      "rep": 3,
+      "insert_10k_ms": 1023.195,
+      "update_price_ms": 1036.051,
+      "update_rating_ms": 982.705,
+      "vacuum_ms": 753.263
+    }
+  ],
+  "C2_gin_path": [
+    {
+      "rep": 1,
+      "insert_10k_ms": 389.806,
+      "update_price_ms": 439.365,
+      "update_rating_ms": 229.857,
+      "vacuum_ms": 780.973
+    },
+    {
+      "rep": 2,
+      "insert_10k_ms": 291.398,
+      "update_price_ms": 379.017,
+      "update_rating_ms": 195.423,
+      "vacuum_ms": 643.59
+    },
+    {
+      "rep": 3,
+      "insert_10k_ms": 255.499,
+      "update_price_ms": 316.483,
+      "update_rating_ms": 192.822,
+      "vacuum_ms": 532.004
+    }
+  ],
+  "C3_btree_expr": [
+    {
+      "rep": 1,
+      "insert_10k_ms": 494.568,
+      "update_price_ms": 325.649,
+      "update_rating_ms": 387.622,
+      "vacuum_ms": 94.078
+    },
+    {
+      "rep": 2,
+      "insert_10k_ms": 376.889,
+      "update_price_ms": 315.849,
+      "update_rating_ms": 355.511,
+      "vacuum_ms": 98.887
+    },
+    {
+      "rep": 3,
+      "insert_10k_ms": 391.925,
+      "update_price_ms": 323.513,
+      "update_rating_ms": 319.467,
+      "vacuum_ms": 83.763
+    }
+  ]
+}

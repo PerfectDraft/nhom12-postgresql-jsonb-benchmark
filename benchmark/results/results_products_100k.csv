@@ -1,0 +1,77 @@
+config,query,group,selectivity,median_ms,min_ms,max_ms,rows,plan_nodes,indexes_used,shared_hit,shared_read,recheck_removed,lossy_blocks
+C0_none,A1,containment,0.1%,20.596,20.356,20.855,103.0,Seq Scan,,4000,0,0,0
+C0_none,A2,containment,1%,21.563,21.476,22.516,1009.0,Seq Scan,,4000,0,0,0
+C0_none,A3,containment,10%,24.132,23.9,25.58,10035.0,Seq Scan,,4000,0,0,0
+C0_none,A4,containment,50%,26.798,26.17,27.689,49731.0,Seq Scan,,4000,0,0,0
+C0_none,B1,multi,0.1%,24.148,23.624,24.79,103.0,Seq Scan,,4000,0,0,0
+C0_none,C1,array,3%,31.908,31.434,35.719,3041.0,Seq Scan,,4000,0,0,0
+C0_none,C2,array,0.09%,31.808,31.515,32.079,72.0,Seq Scan,,4000,0,0,0
+C0_none,D1,key_exists,0.1%,15.775,15.256,16.611,85.0,Seq Scan,,4000,0,0,0
+C0_none,D2,key_exists,10%,15.929,15.629,16.758,10186.0,Seq Scan,,4000,0,0,0
+C0_none,J1,jsonpath,0.1%,26.608,26.323,27.838,103.0,Seq Scan,,4000,0,0,0
+C0_none,E1,equality,0.1%,18.232,17.918,18.377,103.0,Seq Scan,,4000,0,0,0
+C0_none,E2,equality,1%,19.724,18.444,20.926,1009.0,Seq Scan,,4000,0,0,0
+C0_none,E3,equality,10%,20.759,20.447,21.741,10035.0,Seq Scan,,4000,0,0,0
+C0_none,E4,multi,0.1%,18.917,18.177,26.897,103.0,Seq Scan,,4000,0,0,0
+C0_none,F1,range,0.1%,114.092,109.396,123.358,96.0,Seq Scan,,4000,0,0,0
+C0_none,F2,range,1%,96.431,82.076,116.21,1029.0,Seq Scan,,4000,0,0,0
+C0_none,F3,range,10%,102.326,77.174,114.872,9943.0,Seq Scan,,4000,0,0,0
+C0_none,F4,range,50%,120.653,81.987,128.621,49985.0,Seq Scan,,4000,0,0,0
+C0_none,G1,top_n,10 rows,77.635,67.382,87.756,10.0,Limit > Sort > Seq Scan,,4000,0,0,0
+C1_gin_ops,A1,containment,0.1%,0.585,0.563,0.615,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,136,0,0,0
+C1_gin_ops,A2,containment,1%,1.359,1.267,1.54,1009.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,930,0,0,0
+C1_gin_ops,A3,containment,10%,9.259,8.98,9.899,10035.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,3756,0,0,0
+C1_gin_ops,A4,containment,50%,30.463,28.374,35.098,49731.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,4037,0,0,0
+C1_gin_ops,B1,multi,0.1%,1.368,1.331,1.714,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,175,0,0,0
+C1_gin_ops,C1,array,3%,4.291,3.893,4.934,3041.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,2211,0,0,0
+C1_gin_ops,C2,array,0.09%,0.891,0.884,0.991,72.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,112,0,0,0
+C1_gin_ops,D1,key_exists,0.1%,0.079,0.075,0.094,85.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,88,0,0,0
+C1_gin_ops,D2,key_exists,10%,7.438,7.215,7.752,10186.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,3745,0,0,0
+C1_gin_ops,J1,jsonpath,0.1%,0.613,0.593,0.74,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_ops,139,0,0,0
+C1_gin_ops,E1,equality,0.1%,21.109,19.665,22.046,103.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,E2,equality,1%,23.212,20.069,25.597,1009.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,E3,equality,10%,29.673,25.557,35.692,10035.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,E4,multi,0.1%,24.55,20.622,28.209,103.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,F1,range,0.1%,92.123,88.849,95.743,96.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,F2,range,1%,102.159,81.011,148.041,1029.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,F3,range,10%,90.183,79.058,118.606,9943.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,F4,range,50%,85.511,82.69,92.751,49985.0,Seq Scan,,4000,0,0,0
+C1_gin_ops,G1,top_n,10 rows,88.272,76.208,106.881,10.0,Limit > Sort > Seq Scan,,4000,0,0,0
+C2_gin_path,A1,containment,0.1%,0.099,0.091,0.105,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,105,0,0,0
+C2_gin_path,A2,containment,1%,0.766,0.729,0.879,1009.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,899,0,0,0
+C2_gin_path,A3,containment,10%,8.372,7.751,11.868,10035.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,3725,0,0,0
+C2_gin_path,A4,containment,50%,26.736,25.328,29.338,49731.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,4012,0,0,0
+C2_gin_path,B1,multi,0.1%,0.263,0.247,0.421,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,113,0,0,0
+C2_gin_path,C1,array,3%,3.502,3.165,4.637,3041.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,2180,0,0,0
+C2_gin_path,C2,array,0.09%,0.305,0.287,0.344,72.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,81,0,0,0
+C2_gin_path,D1,key_exists,0.1%,14.599,14.304,16.51,85.0,Seq Scan,,4000,0,0,0
+C2_gin_path,D2,key_exists,10%,15.661,15.021,18.875,10186.0,Seq Scan,,4000,0,0,0
+C2_gin_path,J1,jsonpath,0.1%,0.103,0.098,0.186,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_gin_path,105,0,0,0
+C2_gin_path,E1,equality,0.1%,17.742,17.474,23.52,103.0,Seq Scan,,4000,0,0,0
+C2_gin_path,E2,equality,1%,23.264,18.065,26.401,1009.0,Seq Scan,,4000,0,0,0
+C2_gin_path,E3,equality,10%,22.148,19.96,26.091,10035.0,Seq Scan,,4000,0,0,0
+C2_gin_path,E4,multi,0.1%,17.794,17.509,18.88,103.0,Seq Scan,,4000,0,0,0
+C2_gin_path,F1,range,0.1%,83.238,79.515,95.826,96.0,Seq Scan,,4000,0,0,0
+C2_gin_path,F2,range,1%,81.873,80.574,87.239,1029.0,Seq Scan,,4000,0,0,0
+C2_gin_path,F3,range,10%,109.057,79.452,128.067,9943.0,Seq Scan,,4000,0,0,0
+C2_gin_path,F4,range,50%,85.502,82.173,113.965,49985.0,Seq Scan,,4000,0,0,0
+C2_gin_path,G1,top_n,10 rows,77.322,67.778,86.691,10.0,Limit > Sort > Seq Scan,,4000,0,0,0
+C3_btree_expr,A1,containment,0.1%,23.555,20.729,26.146,103.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,A2,containment,1%,22.118,21.293,26.389,1009.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,A3,containment,10%,25.502,24.633,29.931,10035.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,A4,containment,50%,26.84,26.246,29.456,49731.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,B1,multi,0.1%,24.802,24.564,29.31,103.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,C1,array,3%,33.34,32.576,62.292,3041.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,C2,array,0.09%,41.373,37.804,47.561,72.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,D1,key_exists,0.1%,16.541,14.578,21.143,85.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,D2,key_exists,10%,18.347,16.044,20.031,10186.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,J1,jsonpath,0.1%,27.491,26.284,37.976,103.0,Seq Scan,,4000,0,0,0
+C3_btree_expr,E1,equality,0.1%,0.078,0.069,0.169,103.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_brand,103,0,0,0
+C3_btree_expr,E2,equality,1%,0.47,0.466,0.512,1009.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_category,898,0,0,0
+C3_btree_expr,E3,equality,10%,4.417,3.641,5.451,10035.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_color,3728,0,0,0
+C3_btree_expr,E4,multi,0.1%,0.624,0.596,0.823,103.0,Bitmap Heap Scan > BitmapAnd > Bitmap Index Scan > Bitmap Index Scan,products_100k_category products_100k_color,115,0,0,0
+C3_btree_expr,F1,range,0.1%,0.067,0.066,0.074,96.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_price,96,0,0,0
+C3_btree_expr,F2,range,1%,0.55,0.521,0.56,1029.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_price,922,0,0,0
+C3_btree_expr,F3,range,10%,3.975,3.472,4.484,9943.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_price,3735,0,0,0
+C3_btree_expr,F4,range,50%,13.546,12.784,14.538,49985.0,Bitmap Heap Scan > Bitmap Index Scan,products_100k_price,4138,0,0,0
+C3_btree_expr,G1,top_n,10 rows,0.03,0.027,0.049,10.0,Limit > Index Scan,products_100k_price,12,0,0,0

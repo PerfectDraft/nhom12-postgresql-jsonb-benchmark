@@ -1,0 +1,240 @@
+=== [C0_none] A1 (containment, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"brand":"brand_7"}'
+
+Seq Scan on products_1m  (cost=0.00..52625.03 rows=100 width=292) (actual time=0.463..210.800 rows=987.00 loops=1)
+  Filter: (data @> '{"brand": "brand_7"}'::jsonb)
+  Rows Removed by Filter: 999013
+  Buffers: shared hit=40125
+Planning Time: 0.116 ms
+Execution Time: 210.878 ms
+
+=== [C0_none] A4 (containment, 50%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"in_stock":true}'
+
+Seq Scan on products_1m  (cost=0.00..52625.03 rows=505052 width=292) (actual time=0.012..257.881 rows=500411.00 loops=1)
+  Filter: (data @> '{"in_stock": true}'::jsonb)
+  Rows Removed by Filter: 499589
+  Buffers: shared hit=40125
+Planning Time: 0.113 ms
+Execution Time: 275.257 ms
+
+=== [C0_none] G1 (top_n, 10 rows) ===
+SQL: SELECT * FROM products_1m ORDER BY (data->>'price')::numeric LIMIT 10
+
+Limit  (cost=79234.72..79234.74 rows=10 width=324) (actual time=712.954..712.957 rows=10.00 loops=1)
+  Buffers: shared hit=40125
+  ->  Sort  (cost=79234.72..81734.72 rows=1000002 width=324) (actual time=712.952..712.954 rows=10.00 loops=1)
+        Sort Key: (((data ->> 'price'::text))::numeric)
+        Sort Method: top-N heapsort  Memory: 34kB
+        Buffers: shared hit=40125
+        ->  Seq Scan on products_1m  (cost=0.00..57625.04 rows=1000002 width=324) (actual time=0.014..512.531 rows=1000000.00 loops=1)
+              Buffers: shared hit=40125
+Planning Time: 0.080 ms
+Execution Time: 712.982 ms
+
+=== [C1_gin_ops] A1 (containment, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"brand":"brand_7"}'
+
+Bitmap Heap Scan on products_1m  (cost=39.11..425.39 rows=100 width=292) (actual time=5.338..6.538 rows=987.00 loops=1)
+  Recheck Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+  Heap Blocks: exact=970
+  Buffers: shared hit=1248
+  ->  Bitmap Index Scan on products_1m_gin_ops  (cost=0.00..39.09 rows=100 width=0) (actual time=5.216..5.216 rows=987.00 loops=1)
+        Index Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=278
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.120 ms
+Execution Time: 6.605 ms
+
+=== [C1_gin_ops] A4 (containment, 50%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"in_stock":true}'
+
+Bitmap Heap Scan on products_1m  (cost=3449.06..49887.09 rows=505042 width=292) (actual time=69.800..361.321 rows=500411.00 loops=1)
+  Recheck Cond: (data @> '{"in_stock": true}'::jsonb)
+  Heap Blocks: exact=40125
+  Buffers: shared hit=40400
+  ->  Bitmap Index Scan on products_1m_gin_ops  (cost=0.00..3322.80 rows=505042 width=0) (actual time=63.462..63.462 rows=500411.00 loops=1)
+        Index Cond: (data @> '{"in_stock": true}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=275
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.198 ms
+Execution Time: 382.507 ms
+
+=== [C1_gin_ops] B1 (multi, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"category":"cat_7","color":"color_3"}'
+
+Bitmap Heap Scan on products_1m  (cost=73.58..459.85 rows=100 width=292) (actual time=19.207..21.173 rows=1005.00 loops=1)
+  Recheck Cond: (data @> '{"color": "color_3", "category": "cat_7"}'::jsonb)
+  Heap Blocks: exact=998
+  Buffers: shared hit=1589
+  ->  Bitmap Index Scan on products_1m_gin_ops  (cost=0.00..73.55 rows=100 width=0) (actual time=19.012..19.012 rows=1005.00 loops=1)
+        Index Cond: (data @> '{"color": "color_3", "category": "cat_7"}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=591
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.136 ms
+Execution Time: 21.344 ms
+
+=== [C1_gin_ops] D1 (key_exists, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data ? 'warranty'
+
+Bitmap Heap Scan on products_1m  (cost=21.88..408.16 rows=100 width=292) (actual time=0.394..1.779 rows=992.00 loops=1)
+  Recheck Cond: (data ? 'warranty'::text)
+  Heap Blocks: exact=980
+  Buffers: shared hit=985
+  ->  Bitmap Index Scan on products_1m_gin_ops  (cost=0.00..21.86 rows=100 width=0) (actual time=0.256..0.256 rows=992.00 loops=1)
+        Index Cond: (data ? 'warranty'::text)
+        Index Searches: 1
+        Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.134 ms
+Execution Time: 1.912 ms
+
+=== [C1_gin_ops] GIN_RANGE_LIMIT (jsonpath range) ===
+SQL: SELECT * FROM products_1m WHERE data @? '$.price ? (@ < 10)'
+
+Seq Scan on products_1m  (cost=0.00..52624.79 rows=10101 width=292) (actual time=0.374..335.558 rows=952.00 loops=1)
+  Filter: (data @? '$."price"?(@ < 10)'::jsonpath)
+  Rows Removed by Filter: 999048
+  Buffers: shared hit=40125
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.129 ms
+Execution Time: 335.643 ms
+
+=== [C2_gin_path] A1 (containment, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"brand":"brand_7"}'
+
+Bitmap Heap Scan on products_1m  (cost=21.88..408.16 rows=100 width=292) (actual time=0.264..1.321 rows=987.00 loops=1)
+  Recheck Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+  Heap Blocks: exact=970
+  Buffers: shared hit=975
+  ->  Bitmap Index Scan on products_1m_gin_path  (cost=0.00..21.86 rows=100 width=0) (actual time=0.153..0.154 rows=987.00 loops=1)
+        Index Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.086 ms
+Execution Time: 1.369 ms
+
+=== [C2_gin_path] A4 (containment, 50%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"in_stock":true}'
+
+Bitmap Heap Scan on products_1m  (cost=3296.95..49482.59 rows=484851 width=292) (actual time=39.818..261.000 rows=500411.00 loops=1)
+  Recheck Cond: (data @> '{"in_stock": true}'::jsonb)
+  Heap Blocks: exact=40125
+  Buffers: shared hit=40200
+  ->  Bitmap Index Scan on products_1m_gin_path  (cost=0.00..3175.74 rows=484851 width=0) (actual time=33.842..33.843 rows=500411.00 loops=1)
+        Index Cond: (data @> '{"in_stock": true}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=75
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.151 ms
+Execution Time: 279.018 ms
+
+=== [C2_gin_path] B1 (multi, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data @> '{"category":"cat_7","color":"color_3"}'
+
+Bitmap Heap Scan on products_1m  (cost=39.12..425.39 rows=100 width=292) (actual time=1.743..2.486 rows=1005.00 loops=1)
+  Recheck Cond: (data @> '{"color": "color_3", "category": "cat_7"}'::jsonb)
+  Heap Blocks: exact=998
+  Buffers: shared hit=1045
+  ->  Bitmap Index Scan on products_1m_gin_path  (cost=0.00..39.09 rows=100 width=0) (actual time=1.626..1.626 rows=1005.00 loops=1)
+        Index Cond: (data @> '{"color": "color_3", "category": "cat_7"}'::jsonb)
+        Index Searches: 1
+        Buffers: shared hit=47
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.093 ms
+Execution Time: 2.532 ms
+
+=== [C2_gin_path] D1 (key_exists, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data ? 'warranty'
+
+Seq Scan on products_1m  (cost=0.00..52625.06 rows=100 width=292) (actual time=0.035..146.298 rows=992.00 loops=1)
+  Filter: (data ? 'warranty'::text)
+  Rows Removed by Filter: 999008
+  Buffers: shared hit=40125
+Planning Time: 0.111 ms
+Execution Time: 146.368 ms
+
+=== [C2_gin_path] GIN_RANGE_LIMIT (jsonpath range) ===
+SQL: SELECT * FROM products_1m WHERE data @? '$.price ? (@ < 10)'
+
+Seq Scan on products_1m  (cost=0.00..52625.06 rows=10101 width=292) (actual time=0.359..374.810 rows=952.00 loops=1)
+  Filter: (data @? '$."price"?(@ < 10)'::jsonpath)
+  Rows Removed by Filter: 999048
+  Buffers: shared hit=40125
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.135 ms
+Execution Time: 374.948 ms
+
+=== [C3_btree_expr] E1 (equality, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data->>'brand' = 'brand_7'
+
+Bitmap Heap Scan on products_1m  (cost=12.14..3497.48 rows=995 width=292) (actual time=0.208..0.997 rows=987.00 loops=1)
+  Recheck Cond: ((data ->> 'brand'::text) = 'brand_7'::text)
+  Heap Blocks: exact=970
+  Buffers: shared hit=974
+  ->  Bitmap Index Scan on products_1m_brand  (cost=0.00..11.89 rows=995 width=0) (actual time=0.095..0.095 rows=987.00 loops=1)
+        Index Cond: ((data ->> 'brand'::text) = 'brand_7'::text)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning Time: 0.070 ms
+Execution Time: 1.039 ms
+
+=== [C3_btree_expr] E4 (multi, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE data->>'category' = 'cat_7' AND data->>'color' = 'color_3'
+
+Bitmap Heap Scan on products_1m  (cost=1191.37..4876.72 rows=1055 width=292) (actual time=7.195..8.343 rows=1005.00 loops=1)
+  Recheck Cond: (((data ->> 'category'::text) = 'cat_7'::text) AND ((data ->> 'color'::text) = 'color_3'::text))
+  Heap Blocks: exact=998
+  Buffers: shared hit=1097
+  ->  BitmapAnd  (cost=1191.37..1191.37 rows=1055 width=0) (actual time=6.989..6.990 rows=0.00 loops=1)
+        Buffers: shared hit=99
+        ->  Bitmap Index Scan on products_1m_category  (cost=0.00..121.42 rows=10800 width=0) (actual time=0.970..0.970 rows=10059.00 loops=1)
+              Index Cond: ((data ->> 'category'::text) = 'cat_7'::text)
+              Index Searches: 1
+              Buffers: shared hit=11
+        ->  Bitmap Index Scan on products_1m_color  (cost=0.00..1069.17 rows=97699 width=0) (actual time=5.486..5.486 rows=100108.00 loops=1)
+              Index Cond: ((data ->> 'color'::text) = 'color_3'::text)
+              Index Searches: 1
+              Buffers: shared hit=88
+Planning Time: 0.108 ms
+Execution Time: 8.487 ms
+
+=== [C3_btree_expr] F1 (range, 0.1%) ===
+SQL: SELECT * FROM products_1m WHERE (data->>'price')::numeric BETWEEN 0 AND 10
+
+Bitmap Heap Scan on products_1m  (cost=22.89..3609.51 rows=1021 width=292) (actual time=0.217..0.566 rows=953.00 loops=1)
+  Recheck Cond: ((((data ->> 'price'::text))::numeric >= '0'::numeric) AND (((data ->> 'price'::text))::numeric <= '10'::numeric))
+  Heap Blocks: exact=936
+  Buffers: shared hit=941
+  ->  Bitmap Index Scan on products_1m_price  (cost=0.00..22.64 rows=1021 width=0) (actual time=0.114..0.114 rows=953.00 loops=1)
+        Index Cond: ((((data ->> 'price'::text))::numeric >= '0'::numeric) AND (((data ->> 'price'::text))::numeric <= '10'::numeric))
+        Index Searches: 1
+        Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.093 ms
+Execution Time: 0.607 ms
+
+=== [C3_btree_expr] G1 (top_n, 10 rows) ===
+SQL: SELECT * FROM products_1m ORDER BY (data->>'price')::numeric LIMIT 10
+
+Limit  (cost=0.42..2.36 rows=10 width=324) (actual time=0.012..0.020 rows=10.00 loops=1)
+  Buffers: shared hit=13
+  ->  Index Scan using products_1m_price on products_1m  (cost=0.42..193986.72 rows=999986 width=324) (actual time=0.011..0.019 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=13
+Planning Time: 0.054 ms
+Execution Time: 0.030 ms

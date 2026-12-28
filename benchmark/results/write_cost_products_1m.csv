@@ -1,0 +1,6 @@
+config,insert_10k_ms,update_price_ms,update_rating_ms,vacuum_ms,reps
+C0_none,152.14,80.93,100.974,29.088,3
+C1_gin_ops_fastupdate_on,341.324,278.812,333.221,1062.395,3
+C1_gin_ops_fastupdate_off,1023.195,987.65,982.705,647.116,3
+C2_gin_path,291.398,379.017,195.423,643.59,3
+C3_btree_expr,391.925,323.513,355.511,94.078,3

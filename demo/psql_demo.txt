@@ -1,0 +1,75 @@
+SET
+DEMO_FIGURE_12
+SELECT version();
+version
+PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+CREATE TEMP TABLE products (
+  id    serial PRIMARY KEY,
+  name  text NOT NULL,
+  price numeric(12,2) CHECK (price >= 0),
+  data  jsonb
+);
+CREATE TABLE
+INSERT INTO products (name, price, data) VALUES
+  ('Dien thoai A', 7990000,  '{"brand": "Apple", "tags": ["sale", "new"]}'),
+  ('Ao thun B',    199000,   '{"brand": "Uniqlo", "size": "M"}'),
+  ('Laptop C',     18500000, '{"brand": "Dell", "specs": {"ram_gb": 16}}');
+INSERT 0 3
+SELECT id, name, price FROM products WHERE price < 10000000 ORDER BY price;
+id | name | price
+2 | Ao thun B | 199000.00
+1 | Dien thoai A | 7990000.00
+SELECT name, data ->> 'brand' AS brand FROM products WHERE data @> '{"brand": "Dell"}';
+name | brand
+Laptop C | Dell
+UPDATE products SET price = price * 0.9 WHERE data -> 'tags' ? 'sale';
+UPDATE 1
+DELETE FROM products WHERE name = 'Ao thun B';
+DELETE 1
+BEGIN;
+BEGIN
+UPDATE products SET price = 0;
+UPDATE 2
+ROLLBACK;
+ROLLBACK
+SELECT id, name, price FROM products ORDER BY id;
+id | name | price
+1 | Dien thoai A | 7191000.00
+3 | Laptop C | 18500000.00
+\set ECHO none
+DEMO_FIGURE_13
+INSERT INTO products (name, price, data)
+SELECT 'SP ' || g, round((random() * 1000000)::numeric, 2),
+       jsonb_build_object('brand', 'brand_' || (g % 100))
+FROM generate_series(1, 100000) AS g;
+INSERT 0 100000
+ANALYZE products;
+ANALYZE
+EXPLAIN ANALYZE SELECT * FROM products WHERE data @> '{"brand": "brand_7"}';
+QUERY PLAN
+Seq Scan on products  (cost=0.00..2185.03 rows=1037 width=45) (actual time=0.026..21.446 rows=1000.00 loops=1)
+  Filter: (data @> '{"brand": "brand_7"}'::jsonb)
+  Rows Removed by Filter: 99002
+  Buffers: local hit=935
+Planning:
+  Buffers: shared hit=22, local read=1 written=1
+Planning Time: 0.636 ms
+Execution Time: 21.512 ms
+CREATE INDEX idx_products_data ON products USING gin (data jsonb_path_ops);
+CREATE INDEX
+EXPLAIN ANALYZE SELECT * FROM products WHERE data @> '{"brand": "brand_7"}';
+QUERY PLAN
+Bitmap Heap Scan on products  (cost=18.23..1009.32 rows=1037 width=45) (actual time=0.386..1.161 rows=1000.00 loops=1)
+  Recheck Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+  Heap Blocks: exact=934
+  Buffers: local hit=937
+  ->  Bitmap Index Scan on idx_products_data  (cost=0.00..17.97 rows=1037 width=0) (actual time=0.227..0.227 rows=1000.00 loops=1)
+        Index Cond: (data @> '{"brand": "brand_7"}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=21, local hit=1
+Planning Time: 0.545 ms
+Execution Time: 1.656 ms
+\set ECHO none
+DEMO_END
