@@ -1,0 +1,13 @@
+dist,config,index,build_s,size_bytes
+uniform,C1_gin_ops,products_uniform_300k_gin_ops,10.62,55476224
+skew,C1_gin_ops,products_skew_300k_gin_ops,11.623,49741824
+uniform,C2_gin_path,products_uniform_300k_gin_path,5.37,40443904
+skew,C2_gin_path,products_skew_300k_gin_path,3.687,35889152
+uniform,C3_btree_expr,products_uniform_300k_brand,1.152,2129920
+uniform,C3_btree_expr,products_uniform_300k_category,0.84,2146304
+uniform,C3_btree_expr,products_uniform_300k_color,0.619,2105344
+uniform,C3_btree_expr,products_uniform_300k_price,0.732,6766592
+skew,C3_btree_expr,products_skew_300k_brand,0.742,2154496
+skew,C3_btree_expr,products_skew_300k_category,0.662,2121728
+skew,C3_btree_expr,products_skew_300k_color,0.491,2105344
+skew,C3_btree_expr,products_skew_300k_price,0.509,6766592

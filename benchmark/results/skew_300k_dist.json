@@ -1,0 +1,58 @@
+{
+  "uniform": {
+    "rows": 300000,
+    "seed": 0.42,
+    "distinct_brand": 1000,
+    "top5_pct": {
+      "brand": {
+        "brand_264": 0.119,
+        "brand_458": 0.119,
+        "brand_634": 0.119,
+        "brand_324": 0.117,
+        "brand_220": 0.116
+      },
+      "category": {
+        "cat_53": 1.05,
+        "cat_24": 1.03,
+        "cat_7": 1.029,
+        "cat_74": 1.028,
+        "cat_80": 1.027
+      },
+      "color": {
+        "color_6": 10.045,
+        "color_7": 10.036,
+        "color_5": 10.019,
+        "color_9": 10.019,
+        "color_0": 10.015
+      }
+    }
+  },
+  "skew": {
+    "rows": 300000,
+    "seed": 0.42,
+    "distinct_brand": 1000,
+    "top5_pct": {
+      "brand": {
+        "brand_0": 30.185,
+        "brand_1": 13.421,
+        "brand_2": 8.121,
+        "brand_3": 5.469,
+        "brand_4": 3.969
+      },
+      "category": {
+        "cat_0": 32.658,
+        "cat_1": 14.341,
+        "cat_2": 8.611,
+        "cat_3": 5.81,
+        "cat_4": 4.299
+      },
+      "color": {
+        "color_0": 41.871,
+        "color_1": 18.502,
+        "color_2": 11.122,
+        "color_3": 7.611,
+        "color_4": 5.582
+      }
+    }
+  }
+}

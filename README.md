@@ -4,6 +4,7 @@ Bài tập lớn môn Hệ quản trị cơ sở dữ liệu, lớp INT3202 1. �
 
 - `benchmark/`: script sinh dữ liệu, đo đọc, đo ghi, trích execution plan và vẽ biểu đồ.
 - `benchmark/results/`: số liệu gốc ngày 26/11/2026 trên PostgreSQL 18.7, ba quy mô 100 nghìn, 1 triệu và 5 triệu dòng.
+- `benchmark/bench_skew.py`: thực nghiệm bổ sung ngày 28/12/2026 trên dữ liệu phân bố lệch, xem [kết quả](benchmark/README.md#thực-nghiệm-bổ-sung-phân-bố-đều-và-phân-bố-lệch).
 - `demo/`: kịch bản psql và log của Hình 1.2, 1.3.
 
 Các số mục và số trang dưới đây theo bản báo cáo 41 trang của Nhóm 12. Số trang là số in ở chân trang.

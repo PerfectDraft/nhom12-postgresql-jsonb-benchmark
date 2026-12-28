@@ -1,0 +1,50 @@
+{
+  "uniform": {
+    "timestamp": "2026-12-28T18:23:55",
+    "host": "LAPTOP-T44SMDP3",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_logical_cores": 12,
+    "table": "products_uniform_300k",
+    "reps": 7,
+    "build_reps": 1,
+    "warmup_runs": 1,
+    "pg_version": "PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+    "settings": {
+      "shared_buffers": "512MB",
+      "work_mem": "64MB",
+      "maintenance_work_mem": "256MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers_per_gather": "0",
+      "max_parallel_maintenance_workers": "0",
+      "jit": "off"
+    },
+    "row_count": 300000,
+    "table_size_bytes": 105349120,
+    "table_size_pretty": "100 MB"
+  },
+  "skew": {
+    "timestamp": "2026-12-28T18:23:55",
+    "host": "LAPTOP-T44SMDP3",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_logical_cores": 12,
+    "table": "products_skew_300k",
+    "reps": 7,
+    "build_reps": 1,
+    "warmup_runs": 1,
+    "pg_version": "PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+    "settings": {
+      "shared_buffers": "512MB",
+      "work_mem": "64MB",
+      "maintenance_work_mem": "256MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers_per_gather": "0",
+      "max_parallel_maintenance_workers": "0",
+      "jit": "off"
+    },
+    "row_count": 300000,
+    "table_size_bytes": 105054208,
+    "table_size_pretty": "100 MB"
+  }
+}
